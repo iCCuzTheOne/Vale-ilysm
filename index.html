@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Pregunta Especial ❤️</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+        overflow:hidden;
+    }
+
+    .container{
+        text-align:center;
+        background:white;
+        padding:40px;
+        border-radius:20px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        max-width:500px;
+    }
+
+    h1{
+        margin-bottom:20px;
+        color:#ff4d6d;
+        font-size:2rem;
+    }
+
+    p{
+        margin-bottom:30px;
+        color:#555;
+        font-size:1.1rem;
+    }
+
+    .buttons{
+        display:flex;
+        justify-content:center;
+        gap:20px;
+        flex-wrap:wrap;
+    }
+
+    button{
+        border:none;
+        padding:15px 30px;
+        border-radius:12px;
+        cursor:pointer;
+        font-size:20px;
+        transition:0.3s ease;
+        color:white;
+    }
+
+    .yes-button{
+        background:#28a745;
+    }
+
+    .yes-button:hover{
+        background:#218838;
+        transform:scale(1.1);
+    }
+
+    .no-button{
+        background:#dc3545;
+    }
+
+    .no-button:hover{
+        background:#c82333;
+    }
+
+    .heart{
+        font-size:60px;
+        margin-bottom:15px;
+        animation:float 2s infinite ease-in-out;
+    }
+
+    @keyframes float{
+        0%{transform:translateY(0);}
+        50%{transform:translateY(-10px);}
+        100%{transform:translateY(0);}
+    }
+
+    .success-message{
+        display:none;
+        margin-top:20px;
+        font-size:2rem;
+        color:#ff4d6d;
+        animation:pop 0.5s ease;
+    }
+
+    @keyframes pop{
+        from{
+            transform:scale(0);
+            opacity:0;
+        }
+        to{
+            transform:scale(1);
+            opacity:1;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="heart">❤️</div>
+
+    <h1>¿Quieres ser mi novia?</h1>
+
+    <p>Prometo hacer todo por ti, absolutamente todo lo que tú quieras y todo lo necesario para que seas feliz 💞</p>
+
+    <div class="buttons">
+        <button class="yes-button" onclick="handleYesClick()">
+            Sí 💞
+        </button>
+
+        <button class="no-button" onclick="handleNoClick()">
+            No 😢
+        </button>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        Sabía que dirías que sí 😍❤️
+        Te amo mucho Valevale 💗💗💗
+    </div>
+
+</div>
+
+<script>
+const messages = [
+    "Vale, ¿estás segura? 😢",
+    "¿Realmente segura? :(",
+    "¿Así como al 98.30% segura?",
+    "Vale 😭😭😭",
+    "Solo piénsalo :(",
+    "Si dices que no, estaré triste 😭",
+    "Y muy triste :(",
+    "Muy, pero MUY triste 💔",
+    "Va directo al cora 😭",
+    "Aquí sigo... entonces sí?! ❤️",
+    "Vale yo te amo.."
+
+];
+
+let messageIndex = 0;
+
+function handleNoClick() {
+
+    const noButton = document.querySelector('.no-button');
+    const yesButton = document.querySelector('.yes-button');
+
+    noButton.textContent = messages[messageIndex];
+
+    messageIndex = (messageIndex + 1) % messages.length;
+
+    const currentSize = parseFloat(
+        window.getComputedStyle(yesButton).fontSize
+    );
+
+    yesButton.style.fontSize = `${currentSize * 1.3}px`;
+
+    // mueve el botón NO aleatoriamente
+    noButton.style.position = "absolute";
+
+    noButton.style.top =
+        Math.random() * (window.innerHeight - 100) + "px";
+
+    noButton.style.left =
+        Math.random() * (window.innerWidth - 100) + "px";
+}
+
+function handleYesClick() {
+
+    document.querySelector('.buttons').style.display = "none";
+
+    document.getElementById('successMessage').style.display = "block";
+
+    createHearts();
+}
+
+function createHearts(){
+
+    for(let i = 0; i < 30; i++){
+
+        const heart = document.createElement("div");
+
+        heart.innerHTML = "❤️";
+
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "-20px";
+        heart.style.fontSize = Math.random() * 30 + 20 + "px";
+        heart.style.animation = "fall 4s linear forwards";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+}
+
+const style = document.createElement('style');
+
+style.innerHTML = `
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+`;
+
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
